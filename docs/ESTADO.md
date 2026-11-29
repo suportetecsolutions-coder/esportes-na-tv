@@ -47,8 +47,10 @@ _Última verificação geral: 25/11/2026 (chat 2 — F1, MMA/UFC, Rúgbi e corre
 - Confirmar que os **escudos de basquete/vôlei/handebol** (TheSportsDB, sufixo `/small`)
   aparecem — a correção foi publicada, mas o dono ainda não confirmou.
 - Se a API-Football voltar: conferir Libertadores/Copa do Brasil/Série B e as ligas extras.
-- ⏰ **Conferência agendada para dom 29/11 às 15:30 (Brasília)**: F1 (GP do Qatar) e rúgbi de sábado
-  aparecendo em Ontem/Hoje com placar. Se o lembrete não chegar, fazer no próximo chat.
+- ✅ **Conferência de 29/11 feita** (lembrete automático): F1 (treinos/classificação do GP do Qatar em
+  Ontem, corrida em Hoje), rúgbi de sábado com placar (Top 14) e próximos de F1/rúgbi/UFC OK com dados reais.
+  Ajuste feito: a fonte grátis demora a marcar "encerrado" → em jogos/eventos de hoje do TheSportsDB
+  o site mostra "Já começou" após o horário e "Encerrado" 3 h depois do início.
 - Conferir nos próximos dias, em https://github.com/suportetecsolutions-coder/esportes-na-tv/actions ,
   quanto dura cada execução (as que renovam tudo, a cada 6 h, levaram ~19 min por causa das
   pausas 429 do TheSportsDB) e se o rúgbi mostra os jogos do fim de semana.

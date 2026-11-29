@@ -80,10 +80,18 @@
     return l;
   }
 
+  // TheSportsDB grátis demora a mudar a situação: em jogo de hoje ainda "agendado", usa o relógio (3 h depois do início = encerrado)
+  const HM = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit', hour12: false });
+  function pelaHora(g) {
+    if (g.fonte !== 'tsdb' || g.status !== 'agendado' || g.data || dia !== iso(new Date())) return '';
+    const m = t => { const [h, mi] = String(t).split(':').map(Number); return h * 60 + mi; };
+    const passou = m(HM.format(new Date())) - m(g.hora);
+    return !Number.isFinite(passou) || passou < 0 ? '' : passou >= 180 ? 'Encerrado' : 'Já começou';
+  }
   function cartao(g, passado) {
-    const live = aoVivo(g);
+    const live = aoVivo(g), rel = pelaHora(g);
     const hora = live ? `<div class="hora live">${esc(g.tempo)}<small>${esc(g.hora)}</small></div>`
-      : `<div class="hora">${g.data ? `<small>${esc(diaCurto(g.data))}</small>` : passado || g.status === 'encerrado' ? '<small>Encerrado</small>' : ''}${esc(g.hora)}</div>`;
+      : `<div class="hora">${g.data ? `<small>${esc(diaCurto(g.data))}</small>` : passado || g.status === 'encerrado' ? '<small>Encerrado</small>' : rel ? `<small>${rel}</small>` : ''}${esc(g.hora)}</div>`;
     const time = (n, i) => `<div class="time">${escudo(n, g.logos?.[i])}<span>${esc(n)}</span>${g.placar ? `<span class="esc">${esc(g.placar[i])}</span>` : ''}</div>`;
     const centro = g.evento   // F1/MMA: nome do evento, sessão e local (sem "time x time")
       ? `<div class="times evento"><b class="ev-nome">${esc(g.evento)}</b>${g.sessao ? `<span class="ev-sessao">${esc(g.sessao)}</span>` : ''}${g.local ? `<small class="ev-local">📍 ${esc(g.local)}</small>` : ''}</div>`
