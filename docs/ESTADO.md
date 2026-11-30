@@ -13,7 +13,7 @@ _Última verificação geral: 30/11/2026 (fim do chat 2), refeita em Opus / esfo
 
 ## 2. 🔴 Pendências do DONO
 1. **Testar o controle remoto no TV Box** (aparelho **Vivensis VX Smart**, Android TV, controle bluetooth) quando
-   estiver com ele. No chat 2 corrigimos o site (aceita mais formatos de tecla), mas **não deu para confirmar no aparelho**.
+   estiver com ele. **Ainda não testado (30/11, chat 3): o dono não tem nenhum TV Box disponível no momento.** No chat 2 corrigimos o site (aceita mais formatos de tecla), mas **não deu para confirmar no aparelho**.
    Ordem: (a) fechar e abrir o app, tela "O que você quer ver?" → ▶ e OK; (b) se falhar, atualizar **Android System
    WebView** (e Chrome) na Play Store; (c) se falhar, testar o link no navegador **TV Bro**; (d) mandar o **nome do
    app** + **foto da linha pequena** embaixo de "◀ ▶ escolhe · OK entra" (mostra versão do navegador e a tecla recebida).
@@ -134,6 +134,21 @@ controle remoto confirmado OK **na Smart TV**.
 - Lembrete agendado de 29/11 (conferência de F1/rúgbi) já foi usado; **não há tarefas agendadas pendentes**.
 
 ## 7. 💡 Sugestões para evoluir (quando o dono quiser)
+- ✅ **Termos lidos (chat 3, 30/11)** para o link protegido:
+  - **football-data.org** (termos de 01/06/2018, na página /about, e FAQ): o grátis **não proíbe uso comercial**
+    ("Free Plan is Free Forever"). Condições: **1 chave = 1 app/site; site = 1 domínio só** (o porteiro deve usar um
+    único endereço para todos os apps e a loja); **crédito obrigatório** com o texto exato *"Football data provided by
+    the Football-Data.org API"* (hoje o site diz só "Dados: football-data.org" → **ajustar em index.html e sobre.html**);
+    escudos são dos clubes e a autorização é por conta do usuário (risco comum a esse tipo de site). Pagos: €12
+    (ao vivo), €49 (30 campeonatos), €99 (50), €199 (100).
+  - **TheSportsDB** (termos de 26/11/2026): grátis só para *development projects*; "cannot publish apps to an appstore
+    unless you are a paid subscriber"; anúncios permitidos; proibido revender a API. Pagos: **US$ 9/mês** (chave de
+    produção, 100 consultas/min) e US$ 20/mês (chave privada, suporte). → Guia nos apps/loja com os 6 esportes do
+    TheSportsDB **exige plano pago** (ou confirmação escrita deles).
+  - **Decisão pendente do dono:** (a) assinar TheSportsDB US$ 9/mês, (b) o assistente redige pergunta em inglês para o
+    TheSportsDB e o dono envia do e-mail novo, ou (c) apps/loja só com futebol por enquanto. Em qualquer caminho, o
+    próximo passo é criar o **e-mail do projeto** (sugestão: Gmail com nome neutro).
+  - O ambiente "esportes-na-tv" do assistente agora libera também `www.football-data.org` (para ler termos).
 - 🆕 **Pedido do dono (30/11): link protegido.** O dono quer pôr o guia nos **seus aplicativos** (vários; clientes
   instalam/desinstalam em vários aparelhos — tem que continuar funcionando) e na **sua loja**, mas que um link **vazado**
   não funcione em app/site de terceiros. Hoje impossível (GitHub Pages é público/estático, dados em JSON públicos).
