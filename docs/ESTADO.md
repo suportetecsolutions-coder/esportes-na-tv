@@ -179,7 +179,7 @@ _Última verificação geral: 25/11/2026 (chat 2 — F1, MMA/UFC, Rúgbi e corre
   controle e OK no título para recolher. Robô busca `/v4/competitions/{código}/standings` na football-data
   (BSA, PL, PD, BL1, SA, FL1, ELC, PPL, DED, CL) a cada 6 h (`meta.tabelas`), 7 s entre consultas
   (limite grátis 10/min), grava `data/tabelas.json`; erro numa competição mantém a anterior.
-  **Conferir no próximo chat** se as posições aparecem com dados reais (testado só com simulação).
+  ✅ Conferido com dados reais (30/11): 10 campeonatos; 80 de 80 times dos jogos com posição (nomes batem).
 - Traduzir nomes de países no local dos eventos (hoje aparece "Qatar", "United States", "Brazil").
 - MMA: a fonte grátis não traz as lutas do card; só o nome do evento.
 - ✅ (FEITO no chat 2) **DECIDIDO PELO DONO (fim do chat 1): incluir AGORA só Fórmula 1, MMA/UFC e Rúgbi** (NFL, MLB e NHL ficaram
