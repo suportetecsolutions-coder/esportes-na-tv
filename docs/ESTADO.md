@@ -134,6 +134,16 @@ controle remoto confirmado OK **na Smart TV**.
 - Lembrete agendado de 29/11 (conferência de F1/rúgbi) já foi usado; **não há tarefas agendadas pendentes**.
 
 ## 7. 💡 Sugestões para evoluir (quando o dono quiser)
+- 🆕 **Pedido do dono (30/11): link protegido.** O dono quer pôr o guia nos **seus aplicativos** (vários; clientes
+  instalam/desinstalam em vários aparelhos — tem que continuar funcionando) e na **sua loja**, mas que um link **vazado**
+  não funcione em app/site de terceiros. Hoje impossível (GitHub Pages é público/estático, dados em JSON públicos).
+  Proposta: "porteiro" grátis no **Cloudflare Workers** + site/dados servidos só por ele, combinando: (1) segredo enviado
+  pelo app (cabeçalho ou User-Agent personalizado) se o dono puder mexer no app; (2) na loja, só embutido no domínio dela
+  (`frame-ancestors`); (3) links separados por app/loja, com contagem de acessos, cancelamento e troca numa página de
+  administrador. **Aguardando respostas do dono:** mexe no código dos apps ou só cola link num painel (troca vale para
+  todos?); loja tem domínio próprio e embute ou abre link?; quantos apps. **Atenção:** uso dentro de apps/loja pagos =
+  **uso comercial** → conferir termos de football-data.org e TheSportsDB antes (pode exigir plano pago). Precisa do
+  **e-mail do projeto** para a conta Cloudflare (e endereço neutro). Executar em chat novo com **Opus / esforço alto**.
 - Cores do selo de posição por zona (verde no G4, vermelho no Z4) — só se o dono pedir.
 - Traduzir nomes de países no local dos eventos (hoje "Qatar", "United States", "Brazil").
 - **Ligas brasileiras de basquete/vôlei (NBB, Superliga)**: só com fonte paga — pesquisar a mais barata (Opus/médio).
