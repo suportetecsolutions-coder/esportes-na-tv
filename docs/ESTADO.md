@@ -14,6 +14,7 @@ _Última verificação geral: 25/11/2026 (chat 2 — F1, MMA/UFC, Rúgbi e corre
    no chat 2). Link do aplicativo da TV **já trocado** pelo dono (25/11).
 2. ✅ Repositório antigo deixado **privado** e **2FA** do GitHub ligado (dono, 25/11).
    Token antigo do cron (`cron-esportes`) **apagado** pelo dono (25/11). Fica só o token "Esportes na TV".
+   Robô antigo (Actions do repositório antigo) **desligado** pelo dono em 30/11, depois de e-mails de falha esperados.
 3. Guardar num lugar seguro a cópia de segurança do outro projeto (enviada no chat 1).
 4. **API-Football (conta suspensa):** aguardar resposta do suporte (pedido feito pelo chat do
    painel; não há e-mail de suporte confirmado). Se reativarem, nada a fazer. Se mandarem
