@@ -58,6 +58,21 @@
     return `<span class="badge" style="background:hsl(${hue(n)} 55% 40%)">${esc(sigla(n))}${img}</span>`;
   }
   const key = g => g.evento ? `${g.evento}|${g.sessao || ''}` : `${g.casa}|${g.fora}`;
+  // classificação (data/tabelas.json, da football-data): posição depois do nome e tabela na página da liga
+  let TAB = {};
+  const posDe = (liga, t) => (TAB[liga]?.linhas || []).find(x => x.time === t)?.pos;
+  // faixas da tabela: Brasileirão (Libertadores/pré/rebaixamento) e ligas europeias (Champions/Liga Europa/rebaixamento)
+  const ZONAS = { BSA: [4, 6, 4, 'Libertadores', 'Pré-Libertadores'], ELC: [2, 6, 3, 'Acesso direto', 'Playoff de acesso'], CL: [8, 24, 0, 'Oitavas', 'Playoff'] };
+  function tabela(liga) {
+    const t = TAB[liga], l = t?.linhas; if (!l?.length) return '';
+    const [a, b, c, na, nb] = ZONAS[t.codigo] || [4, 6, 3, 'Champions League', 'Liga Europa'];
+    const zona = p => p <= a ? 'z-a' : p <= b ? 'z-b' : c && p > l.length - c ? 'z-c' : '';
+    const f = fechados.has('_tabela');
+    return `<section class="grupo tabela${f ? ' fechado' : ''}" data-n="_tabela"><div class="grupo-h" tabindex="0" role="button"><span class="seta">▾</span><h3>📊 Classificação</h3><small>${l.length} times</small></div>
+      <div class="jogos"><table><thead><tr><th>#</th><th class="t">Time</th><th>P</th><th>J</th><th>V</th><th>E</th><th>D</th><th>SG</th></tr></thead><tbody>${l.map(x =>
+        `<tr class="${zona(x.pos)}" tabindex="0"><td><b>${esc(x.pos)}</b></td><td class="t">${esc(x.time)}</td><td><b>${esc(x.pts)}</b></td><td>${esc(x.j)}</td><td>${esc(x.v)}</td><td>${esc(x.e)}</td><td>${esc(x.d)}</td><td>${esc(x.sg)}</td></tr>`).join('')}</tbody></table>
+      <p class="leg"><span class="z-a">■</span> ${na} &nbsp; <span class="z-b">■</span> ${nb}${c ? ' &nbsp; <span class="z-c">■</span> Rebaixamento' : ''}</p></div></section>`;
+  }
   const soEventos = () => [...escolhidos].every(e => SPORTS[e]?.evento);
   const palavra = n => (soEventos() ? (n === 1 ? 'evento' : 'eventos') : (n === 1 ? 'jogo' : 'jogos'));
   const SEMANA = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
@@ -92,7 +107,7 @@
     const live = aoVivo(g), rel = pelaHora(g);
     const hora = live ? `<div class="hora live">${esc(g.tempo)}<small>${esc(g.hora)}</small></div>`
       : `<div class="hora">${g.data ? `<small>${esc(diaCurto(g.data))}</small>` : passado || g.status === 'encerrado' ? '<small>Encerrado</small>' : rel ? `<small>${rel}</small>` : ''}${esc(g.hora)}</div>`;
-    const time = (n, i) => `<div class="time">${escudo(n, g.logos?.[i])}<span>${esc(n)}</span>${g.placar ? `<span class="esc">${esc(g.placar[i])}</span>` : ''}</div>`;
+    const time = (n, i) => { const pos = posDe(g.liga, n); return `<div class="time">${escudo(n, g.logos?.[i])}<span>${esc(n)}${pos ? ` <small class="pos">(${esc(pos)}º)</small>` : ''}</span>${g.placar ? `<span class="esc">${esc(g.placar[i])}</span>` : ''}</div>`; };
     const centro = g.evento   // F1/MMA: nome do evento, sessão e local (sem "time x time")
       ? `<div class="times evento"><b class="ev-nome">${esc(g.evento)}</b>${g.sessao ? `<span class="ev-sessao">${esc(g.sessao)}</span>` : ''}${g.local ? `<small class="ev-local">📍 ${esc(g.local)}</small>` : ''}</div>`
       : `<div class="times">${time(g.casa, 0)}${time(g.fora, 1)}</div>`;
@@ -141,7 +156,7 @@
     const prox = dia === 'agora' || escopo?.canal ? [] : filtrar(proximos());
     const aviso = !l.length && prox.length && !termo && filtro === 'todos'   // dia sem nada: avisa acima da lista de próximos
       ? `<p class="vazio">${soEventos() ? 'Nenhum evento' : 'Nenhum jogo'} neste dia. Veja os próximos abaixo.</p>` : '';
-    $('#lista').innerHTML = aviso + ordem.map(n => grupo(n, grupos[n])).join('') + (prox.length ? grupo('_proximos', prox, soEventos() ? '📅 Próximos eventos' : '📅 Próximos jogos') : '');
+    $('#lista').innerHTML = (escopo?.liga ? tabela(escopo.liga) : '') + aviso + ordem.map(n => grupo(n, grupos[n])).join('') + (prox.length ? grupo('_proximos', prox, soEventos() ? '📅 Próximos eventos' : '📅 Próximos jogos') : '');
     $('#vazio').hidden = l.length > 0 || !!aviso;
     $('#vazio').textContent = !l.length && !termo && filtro === 'todos' && !escopo && dia !== 'agora' && ![...escolhidos].some(e => datasDe(ALL[e]).some(d => ALL[e][d].length) || ALL[e]?._proximos?.length)
       ? 'Ainda não há dados desse esporte. Eles aparecem assim que a fonte de dados estiver configurada.'
@@ -511,6 +526,8 @@
   async function carregar(primeira) {
     const lista = Object.keys(SPORTS);
     (await Promise.all(lista.map(pega))).forEach((j, i) => ALL[lista[i]] = j && typeof j === 'object' ? j : {});
+    TAB = await fetch(`data/tabelas.json?t=${Date.now()}`).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+    if (!TAB || typeof TAB !== 'object') TAB = {};
     meta = await fetch(`data/meta.json?t=${Date.now()}`).then(r => r.ok ? r.json() : {}).catch(() => ({}));
     hoje.setTime(Date.now());
     // se a data real não existir nos arquivos (robô parado), usa a data "central" deles, mas AVISA que estão desatualizados

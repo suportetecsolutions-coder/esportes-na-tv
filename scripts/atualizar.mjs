@@ -53,6 +53,7 @@ const salva = (nome, out) => {
   if (nome !== 'meta') for (const k of Object.keys(out)) if (Array.isArray(out[k])) out[k] = out[k].map(valida).filter(Boolean);
   return writeFile(new URL(`data/${nome}.json`, raiz), JSON.stringify(out, null, 1));
 };
+const espera = ms => new Promise(r => setTimeout(r, ms));
 const LIMITE = () => AbortSignal.timeout(20000);   // nenhuma consulta trava o robô por mais de 20 s
 
 // ================= FUTEBOL =================
@@ -128,6 +129,35 @@ else try {
   const ant = await publicado('futebol'); if (Object.keys(ant).length) await salva('futebol', ant);
 }
 
+// ================= CLASSIFICAÇÃO (football-data, a cada 6 h) =================
+// Grava data/tabelas.json: { "Nome do campeonato": { codigo, linhas: [{ pos, time, pts, j, v, e, d, sg }] } }.
+// O nome do time segue a mesma regra dos jogos (shortName), para o site achar a posição.
+const TABELAS = ['BSA', 'PL', 'PD', 'BL1', 'SA', 'FL1', 'ELC', 'PPL', 'DED', 'CL'];
+async function tabelas() {
+  const anterior = await publicado('tabelas');
+  if (!FD_KEY) return;
+  if (agoraMs - (meta.tabelas || 0) < 6 * HORA && Object.keys(anterior).length) { await salvaTabelas(anterior); return; }
+  const out = {}; let ok = 0;
+  for (const cod of TABELAS) {
+    await espera(7000);   // plano grátis: no máximo 10 consultas por minuto
+    try {
+      const r = await fetch(`https://api.football-data.org/v4/competitions/${cod}/standings`, { headers: { 'X-Auth-Token': FD_KEY }, signal: LIMITE() });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const j = await r.json();
+      const tab = (j.standings || []).find(t => t.type === 'TOTAL' && !t.group) || (j.standings || []).find(t => t.type === 'TOTAL');
+      if (!tab?.table?.length) continue;   // mata-mata / fora de temporada
+      out[j.competition.name] = { codigo: cod, linhas: tab.table.map(x => ({ pos: numOk(x.position), time: txt(x.team?.shortName || x.team?.name || ''),
+        pts: numOk(x.points), j: numOk(x.playedGames), v: numOk(x.won), e: numOk(x.draw), d: numOk(x.lost), sg: numOk(x.goalDifference) })).filter(x => x.pos && x.time) };
+      ok++;
+    } catch (e) { console.warn(`Classificação ${cod} falhou:`, String(e).slice(0, 120)); if (anterior) for (const [n, t] of Object.entries(anterior)) if (t?.codigo === cod) out[n] = t; }
+  }
+  if (ok) meta.tabelas = agoraMs;
+  await salvaTabelas(Object.keys(out).length ? out : anterior);
+  console.log('classificação:', Object.keys(out).length, 'campeonatos');
+}
+const salvaTabelas = t => writeFile(new URL('data/tabelas.json', raiz), JSON.stringify(t || {}));
+try { await tabelas(); } catch (e) { console.warn('::warning::Classificação não atualizada:', String(e).slice(0, 200)); }
+
 // ================= BASQUETE / VOLEI / HANDEBOL (API-Sports) =================
 const VIVO = ['Q1', 'Q2', 'Q3', 'Q4', 'OT', 'BT', 'S1', 'S2', 'S3', 'S4', 'S5', '1H', '2H', 'ET', 'PT', 'LIVE'];
 const FIM = ['FT', 'AOT', 'AET', 'PEN', 'AWD', 'AW', 'WO'];
@@ -135,7 +165,6 @@ const rotulo = (s, timer) => /^S\d$/.test(s) ? `Set ${s[1]}` : s === '1H' ? '1º
 const total = x => (x && typeof x === 'object') ? x.total ?? null : x ?? null;
 
 // Reserva grátis: TheSportsDB (chave pública 123; limite 3 jogos por liga por dia, ~30 consultas/min)
-const espera = ms => new Promise(r => setTimeout(r, ms));
 async function tsdb(caminho) {   // pausa entre consultas e, se vier página de bloqueio, espera 1 min e tenta de novo
   for (let t = 0; t < 2; t++) {
     await espera(t ? 60000 : 4000);

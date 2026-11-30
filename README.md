@@ -14,6 +14,8 @@ Site: https://suportetecsolutions-coder.github.io/esportes-na-tv/
   Disparo a cada 30 min pelo cron-job.org; o agendamento do GitHub fica só como reserva.
 - **Fontes de dados**: football-data.org (futebol, segredo `FOOTBALL_DATA_KEY`), API-Sports
   (segredo `API_FOOTBALL_KEY`, opcional) e TheSportsDB (chave pública, sem cadastro).
+- Classificação dos campeonatos (football-data, a cada 6 h) em `data/tabelas.json`: posição depois do
+  nome do time e tabela na página da liga.
 - Se uma fonte falhar, o robô mantém os dados já publicados daquele esporte e segue com os outros.
   O site mostra a hora da última atualização e avisa quando os dados estão atrasados.
 

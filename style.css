@@ -186,3 +186,15 @@ html.teclado .jogo:focus,html.teclado .grupo-h:focus,html.teclado .lateral nav a
 /* data/hora da última atualização e aviso de dados desatualizados */
 .atualizado{margin:2px 0 0;color:var(--muted)}
 .aviso-dados{background:#fef3c7;color:#78350f;border:1px solid #f59e0b;border-radius:10px;padding:10px 14px;margin:0 0 12px;font-weight:600}
+
+/* classificação: "(1º)" depois do nome e tabela na página da liga */
+.time .pos{color:var(--muted);font-size:.85em;font-weight:600;white-space:nowrap}
+.tabela table{width:100%;border-collapse:collapse;font-size:14px}
+.tabela th,.tabela td{padding:6px 8px;text-align:center;border-top:1px solid var(--line)}
+.tabela th{font-size:12px;color:var(--muted);font-weight:600}
+.tabela .t{text-align:left;width:45%}
+.tabela tr.z-a td:first-child{box-shadow:inset 4px 0 #16a34a}.tabela tr.z-b td:first-child{box-shadow:inset 4px 0 #0ea5e9}.tabela tr.z-c td:first-child{box-shadow:inset 4px 0 #dc2626}
+.tabela .leg{font-size:12px;color:var(--muted);padding:8px 12px;margin:0}
+.leg .z-a{color:#16a34a}.leg .z-b{color:#0ea5e9}.leg .z-c{color:#dc2626}
+html.teclado .tabela tr:focus{outline:none!important;box-shadow:inset 0 0 0 3px var(--neon),inset 0 0 0 5px var(--neon-borda)!important;background:rgba(0,240,255,.08);animation:none}
+.tabela tr{scroll-margin-top:90px;scroll-margin-bottom:60px}
