@@ -270,7 +270,20 @@
   // ---------- Controle remoto: navegação própria (setas = foco por direção, OK = clicar) ----------
   const DEBUG = params.has('debug');
   const PASSO = () => Math.round(innerHeight * 0.4);
-  const ehOK = e => ['Enter', 'Select', 'Accept'].includes(e.key) || [13, 23, 66, 108].includes(e.keyCode || e.which);
+  // nomes de tecla: navegadores novos (key/code), WebViews antigos (keyIdentifier "Down", "Enter", "U+000D") e códigos numéricos
+  const nomeTecla = e => [e.key, e.code, e.keyIdentifier].filter(x => typeof x === 'string' && x && x !== 'Unidentified');
+  const codigo = e => e.keyCode || e.which || 0;
+  const ehOK = e => nomeTecla(e).some(n => /^(Enter|NumpadEnter|Select|Accept|OK|DPadCenter|U\+000D)$/i.test(n)) || [13, 23, 66, 108].includes(codigo(e));
+  function direcao(e) {
+    const n = nomeTecla(e).join(' '), c = codigo(e);
+    if (/\b(ArrowDown|Down|DPadDown)\b/i.test(n) || c === 40 || c === 20) return 'baixo';
+    if (/\b(ArrowUp|Up|DPadUp)\b/i.test(n) || c === 38 || c === 19) return 'cima';
+    if (/\b(ArrowRight|Right|DPadRight)\b/i.test(n) || c === 39 || c === 22) return 'direita';
+    if (/\b(ArrowLeft|Left|DPadLeft)\b/i.test(n) || c === 37 || c === 21) return 'esquerda';
+    if (/\bPageDown\b/i.test(n) || c === 34 || c === 428) return 'pgbaixo';
+    if (/\bPageUp\b/i.test(n) || c === 33 || c === 427) return 'pgcima';
+    return null;
+  }
   let selo = 0, selado = null;
 
   const sobreposto = () => document.querySelector('.escolha:not([hidden])');
@@ -324,16 +337,20 @@
   if (!matchMedia('(pointer: coarse)').matches) raizEl.classList.add('teclado');   // celular (toque) começa sem neon
   ['mousedown', 'touchstart'].forEach(t => addEventListener(t, () => raizEl.classList.remove('teclado', 'ctrl'), { passive: true, capture: true }));
   let ultimoDown = 0;
+  let teclasRecebidas = 0;
   function tecla(e, origem) {
+    try { trataTecla(e, origem); }
+    catch (err) { mostraErro('tecla: ' + (err?.message || err)); }   // um erro aqui não pode deixar o controle "morto" sem explicação
+  }
+  function trataTecla(e, origem) {
     raizEl.classList.add('teclado', 'ctrl');
-    const k = e.key, c = e.keyCode || e.which;
-    const rot = `${origem}: ${k} (código ${c})`;
+    teclasRecebidas++;
+    const k = e.key, c = codigo(e);
+    const rot = `${origem}: ${nomeTecla(e).join(' / ') || '?'} (código ${c})`;
     if (DEBUG) mostraDebug(rot);
     if (!$('#escolha').hidden) $('#esc-tecla').textContent = `Tecla recebida ${rot}`;
-    // 37-40 = setas do navegador; 19-22 = códigos de direcional do Android TV
-    const dir = k === 'ArrowDown' || c === 40 || c === 20 ? 'baixo' : k === 'ArrowUp' || c === 38 || c === 19 ? 'cima'
-      : k === 'ArrowRight' || c === 39 || c === 22 ? 'direita' : k === 'ArrowLeft' || c === 37 || c === 21 ? 'esquerda'
-      : k === 'PageDown' || c === 34 || c === 428 ? 'pgbaixo' : k === 'PageUp' || c === 33 || c === 427 ? 'pgcima' : null;
+    // 37-40 = setas do navegador; 19-22 = códigos de direcional do Android TV; também aceita nomes antigos ("Down") e e.code
+    const dir = direcao(e);
     const campo = ehCampo(e.target);
     if (campo) {   // na caixa de busca: só sai pelos lados se estiver vazia ou com o cursor na ponta
       const t = e.target, v = t.value || '', ini = t.selectionStart ?? 0, fim = t.selectionEnd ?? 0;
@@ -357,7 +374,9 @@
   }
   addEventListener('keydown', e => { ultimoDown = performance.now(); tecla(e, 'keydown'); }, true);
   // alguns aplicativos mandam só "soltou a tecla": se nenhum keydown chegou, trata o keyup como o aperto
-  addEventListener('keyup', e => { if (performance.now() - ultimoDown > 600) tecla(e, 'keyup'); else if (!$('#escolha').hidden) $('#esc-tecla').textContent = `Tecla recebida: ${e.key} (código ${e.keyCode || e.which})`; }, true);
+  addEventListener('keyup', e => { if (performance.now() - ultimoDown > 600) { ultimoDown = performance.now(); tecla(e, 'keyup'); } }, true);
+  // WebViews antigos às vezes mandam só "keypress" para o OK
+  addEventListener('keypress', e => { if (performance.now() - ultimoDown > 600 && ehOK(e)) { ultimoDown = performance.now(); tecla(e, 'keypress'); } }, true);
   // garante que a página tenha um item em foco (sem isso a TV pode não mandar as setas para o site)
   function garanteFoco() {
     try { window.focus(); } catch {}
@@ -373,6 +392,16 @@
     if (e.isTrusted && selado && performance.now() - selo < 600 && (selado === e.target || selado.contains(e.target) || e.target.contains(selado))) { e.stopImmediatePropagation(); e.preventDefault(); }
   }, true);
 
+  // versão do navegador (ajuda a diagnosticar o TV Box pela foto da tela de abertura)
+  const navegador = (() => { const u = navigator.userAgent || ''; const m = u.match(/(Chrome|Firefox|Version)\/(\d+)/); return (m ? `${m[1] === 'Version' ? 'WebKit' : m[1]} ${m[2]}` : 'navegador ?') + (/; wv\)/.test(u) ? ' (app)' : ''); })();
+  let ultimoErro = '';
+  function mostraErro(msg) {
+    ultimoErro = String(msg).slice(0, 120);
+    if (!$('#escolha').hidden) $('#esc-tecla').textContent = `⚠️ Erro: ${ultimoErro}`;
+    if (DEBUG) mostraDebug('ERRO ' + ultimoErro);
+  }
+  addEventListener('error', e => { if (!e.target || e.target === window) mostraErro(e.message || 'erro'); });
+  addEventListener('unhandledrejection', e => mostraErro(e.reason?.message || e.reason || 'erro'));
   function mostraDebug(txt) {
     let d = $('#dbg');
     if (!d) { d = document.createElement('div'); d.id = 'dbg'; d.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:999;background:#000;color:#4ade80;font:16px monospace;padding:8px 12px;border-radius:8px;max-width:90vw'; document.body.append(d); }
@@ -411,7 +440,7 @@
     mostra(); clearInterval(tempoEsc);
     tempoEsc = setInterval(() => { resta--; mostra(); if (resta <= 0) fecha(); }, 1000);
     box.onclick = e => { const b = e.target.closest('[data-op]'); if (b) fecha(b.dataset.op); };   // tocar/OK num esporte já entra nele
-    $('#esc-tecla').textContent = 'Aguardando tecla do controle…';
+    $('#esc-tecla').textContent = teclasRecebidas ? 'Use ◀ ▶ ▲ ▼ e OK' : `Aguardando tecla do controle… · ${navegador}`;
     setTimeout(() => (box.querySelector('.esc-op.on') || box.querySelector('.esc-op')).focus(), 50);
   }
   $('#esportes-chips').onclick = e => {

@@ -118,6 +118,21 @@ _Última verificação geral: 25/11/2026 (chat 2 — F1, MMA/UFC, Rúgbi e corre
 - OneFootball: não serve como fonte (só futebol, sem API pública); dono não quis links para ele.
 - Doação via Pix: chave aleatória esconde CPF/telefone, mas o nome do recebedor aparece.
 
+## 5d. TV Box: controle não funcionava (30/11/2026, Opus / esforço alto)
+- Dono relatou: no app do TV Box, a tela de abertura não mudava de opção e o OK não entrava; dentro do
+  site também travou. (Na Smart TV estava OK.)
+- Revisão: o código só reconhecia `key` moderno ("ArrowRight") ou códigos 37–40/19–22 e OK 13/23/66/108.
+  Teste com 7 formatos de tecla simulados: a versão anterior **falhava em 4** (nome antigo "Right" com
+  código 0; WebView antigo com `keyIdentifier`; só `e.code`; OK só por `keypress`).
+- **Corrigido:** reconhece também `e.code`, `keyIdentifier` ("Down", "U+000D"), nomes antigos e
+  `keypress` no OK; erros no tratamento de tecla aparecem na tela de abertura em vez de travar em
+  silêncio; tela de abertura mostra a versão do navegador ("Chrome 87 (app)") e a tecla recebida.
+- **CSP retirada do index.html** por precaução (suspeita de bloquear script que alguns apps injetam
+  para converter o controle). Não provado. Reavaliar quando o TV Box estiver confirmado.
+- **Pendente (dono):** testar de novo no TV Box. Se falhar, mandar foto da linha pequena embaixo da
+  tela de abertura ("Aguardando tecla…" ou "Tecla recebida…") e o nome do aplicativo.
+  Atalho: pôr `?esporte=futebol` no link do app pula a tela de abertura.
+
 ## 5c. Auditoria (chat 2, 25/11/2026 — Opus / esforço alto, só leitura)
 - Sem achado crítico: nenhum segredo/dado pessoal no código nem no histórico; commits como "Claude".
 - Relatório completo **não foi publicado** (repo público); ficou só no ambiente do assistente.
