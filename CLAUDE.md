@@ -19,11 +19,13 @@ Este arquivo é lido automaticamente a cada chat novo. **Depois dele, leia `docs
   - Opus / esforço médio → pesquisa (fontes de dados, termos de uso), integrações novas.
   - Opus / esforço alto → bugs difíceis (ex.: navegação por controle remoto na TV).
   - Haiku → só perguntas rápidas, nunca mexer no código.
+  - **Verificação geral (fim de todo chat) → sempre Opus / esforço alto** (regra do dono, 30/11/2026): é nela que
+    nada pode se perder. Se o chat estiver em outro modelo, pedir ao dono para trocar antes de fazer a verificação.
 
 ## Gestão do chat (contexto)
 - Quando o chat passar de **~40% do contexto**, avisar o dono, fazer a **verificação geral**
   e encerrar para começar um chat novo.
-- **Verificação geral (no fim de TODO chat):** revisar a conversa inteira e atualizar
+- **Verificação geral (no fim de TODO chat, em Opus / esforço alto):** revisar a conversa inteira e atualizar
   `docs/ESTADO.md` com: o que foi feito, decisões novas, pendências do dono, pendências do
   assistente, próximos passos, sugestões. Nada pode se perder. Commitar e enviar.
 - No começo de cada chat: ler `docs/ESTADO.md`, resumir em poucas linhas onde paramos e

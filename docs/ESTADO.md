@@ -1,6 +1,6 @@
 # Estado do projeto — Esportes na TV
 
-_Última verificação geral: 30/11/2026 (fim do chat 2)._
+_Última verificação geral: 30/11/2026 (fim do chat 2), refeita em Opus / esforço alto por regra do dono._
 
 ## 1. Resumo
 - Site de jogos **sem anúncios** com 7 esportes: futebol, basquete, vôlei, handebol, **Fórmula 1, MMA/UFC, rúgbi**.
@@ -49,7 +49,14 @@ controle remoto confirmado OK **na Smart TV**.
 - Quando o **Pix** for ativado: aviso "confira o nome do recebedor" no modal e validação do formato da chave.
 - Quando houver **anúncios**: tirar `allow-popups-to-escape-sandbox`, só redes confiáveis, bloquear apostas/adulto, consentimento (LGPD).
 - Dependabot abre pedido mensal de atualização das actions do workflow: **conferir antes de aceitar** (não entram sozinhos).
+- **Verificação geral sempre em Opus / esforço alto** (regra do dono, também no `CLAUDE.md`).
 - Atualizar este arquivo no fim de cada chat.
+- `sobre.html` mantém uma CSP própria (`script-src 'none'`, página sem scripts); só a do `index.html` foi retirada.
+- O assistente publica direto na `main` (o dono aprovou, `CLAUDE.md`); o push na `main` dispara o robô, e uma execução
+  em andamento faz o disparo novo esperar na fila (não cancela).
+- Ao conferir o site/dados publicados a partir do ambiente do assistente: hosts liberados são só `www.thesportsdb.com` e
+  `suportetecsolutions-coder.github.io`; `crests.football-data.org` e `r2.thesportsdb.com` (escudos) ficam bloqueados,
+  então testes no navegador do assistente mostram só as iniciais coloridas — isso **não** é bug do site.
 
 ## 4. Como o sistema funciona
 | Parte | Onde | Observação |
@@ -121,6 +128,10 @@ controle remoto confirmado OK **na Smart TV**.
 - **Workflow:** `cancel-in-progress: false` (a 1ª execução com os esportes novos passou de 30 min e foi cancelada).
 - **Ambiente de nuvem do assistente** "esportes-na-tv": libera só `www.thesportsdb.com` e `suportetecsolutions-coder.github.io`.
 - O robô antigo (repositório antigo) mandava e-mails de falha esperados; foi desligado pelo dono em 30/11.
+
+- **Estado conferido no fim do chat 2 (30/11, 10:10 de Brasília):** últimas 6 execuções do robô ✅ (a cada 30 min),
+  7 esportes + `tabelas.json` publicados, `sobre.html` no ar, branch `main` em dia com o repositório.
+- Lembrete agendado de 29/11 (conferência de F1/rúgbi) já foi usado; **não há tarefas agendadas pendentes**.
 
 ## 7. 💡 Sugestões para evoluir (quando o dono quiser)
 - Cores do selo de posição por zona (verde no G4, vermelho no Z4) — só se o dono pedir.
