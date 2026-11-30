@@ -140,8 +140,17 @@ controle remoto confirmado OK **na Smart TV**.
   Proposta: "porteiro" grátis no **Cloudflare Workers** + site/dados servidos só por ele, combinando: (1) segredo enviado
   pelo app (cabeçalho ou User-Agent personalizado) se o dono puder mexer no app; (2) na loja, só embutido no domínio dela
   (`frame-ancestors`); (3) links separados por app/loja, com contagem de acessos, cancelamento e troca numa página de
-  administrador. **Aguardando respostas do dono:** mexe no código dos apps ou só cola link num painel (troca vale para
-  todos?); loja tem domínio próprio e embute ou abre link?; quantos apps. **Atenção:** uso dentro de apps/loja pagos =
+  administrador. **Respostas do dono (30/11):** só cola o link num **painel** (a troca vale para todos os clientes); a loja tem
+  domínio próprio e mostra sites como **botões** via painel; ~**5 apps** (pode crescer); clientes acessam **grátis**, pagam
+  o suporte do dono (não a loja/apps). **Plano acordado:** porteiro Cloudflare (Workers + KV, grátis) com endereço neutro;
+  site e dados servidos só por ele (desligar o GitHub Pages público no fim; robô envia os dados ao Cloudflare por token);
+  página de administrador com senha para criar **um link por app/loja** (código longo), contar acessos/aparelhos por dia,
+  **trocar/cancelar** um link sem afetar os outros; opcional: só Brasil. Link vale em qualquer aparelho e após reinstalar.
+  Atenção ao WebView antigo: sessão por cookie **e** reserva em localStorage. Limite honesto: não impede 100% extração do
+  link de dentro do app, mas permite perceber e cortar em 1 min. **Ordem no próximo chat (Opus/alto):** (1) ler termos da
+  football-data.org e TheSportsDB sobre uso comercial (guia grátis dentro de apps de serviço pago); (2) se liberado,
+  dono cria e-mail do projeto + conta Cloudflare (guiar tela a tela); (3) montar, testar, trocar links nos painéis;
+  (4) desligar o endereço público. **Atenção:** uso dentro de apps/loja pagos =
   **uso comercial** → conferir termos de football-data.org e TheSportsDB antes (pode exigir plano pago). Precisa do
   **e-mail do projeto** para a conta Cloudflare (e endereço neutro). Executar em chat novo com **Opus / esforço alto**.
 - Cores do selo de posição por zona (verde no G4, vermelho no Z4) — só se o dono pedir.
