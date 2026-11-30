@@ -174,6 +174,12 @@ _Última verificação geral: 25/11/2026 (chat 2 — F1, MMA/UFC, Rúgbi e corre
   (para ler os dados publicados).
 
 ## 6. 💡 Sugestões para evoluir (quando o dono quiser)
+- 🆕 **Pedido do dono (30/11): classificação do time.** Proposta: (1) selo "4º" antes do nome nos
+  campeonatos de pontos corridos da football-data (`/v4/competitions/{código}/standings`, grátis,
+  ~10 consultas a cada 6 h, respeitar limite de 10/min); (2) tabela completa na página da liga
+  (`#/liga/NOME`), navegável pelo controle; (3) opcional: cores G4/Z4. Sem Copa do Brasil/Libertadores/
+  Sul-Americana (mata-mata ou API-Football suspensa). Fazer em chat novo com **Opus / esforço médio**;
+  aguardando o dono escolher (1+2 ou só 1).
 - Traduzir nomes de países no local dos eventos (hoje aparece "Qatar", "United States", "Brazil").
 - MMA: a fonte grátis não traz as lutas do card; só o nome do evento.
 - ✅ (FEITO no chat 2) **DECIDIDO PELO DONO (fim do chat 1): incluir AGORA só Fórmula 1, MMA/UFC e Rúgbi** (NFL, MLB e NHL ficaram
