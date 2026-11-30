@@ -132,6 +132,10 @@ _Última verificação geral: 25/11/2026 (chat 2 — F1, MMA/UFC, Rúgbi e corre
 - **Pendente (dono):** testar de novo no TV Box. Se falhar, mandar foto da linha pequena embaixo da
   tela de abertura ("Aguardando tecla…" ou "Tecla recebida…") e o nome do aplicativo.
   Atalho: pôr `?esporte=futebol` no link do app pula a tela de abertura.
+- Aparelho do dono: **Vivensis VX Smart** (receptor de satélite + Android TV, controle bluetooth).
+  Dono vai testar **quando estiver com o aparelho**. Ordem combinada: (1) testar a versão nova;
+  (2) atualizar "Android System WebView" (e Chrome) na Play Store; (3) testar no navegador **TV Bro**;
+  (4) mandar nome do app + foto da linha de diagnóstico da tela de abertura.
 
 ## 5c. Auditoria (chat 2, 25/11/2026 — Opus / esforço alto, só leitura)
 - Sem achado crítico: nenhum segredo/dado pessoal no código nem no histórico; commits como "Claude".
